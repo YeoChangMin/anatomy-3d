@@ -1,0 +1,23 @@
+해부학 3D 아틀라스 — 쓰인 자료와 라이선스
+
+1. 3D 모형 (skel.json, m1.json ~ m4.json)
+
+   BodyParts3D, © The Database Center for Life Science licensed under CC Attribution-Share Alike 2.1 Japan.
+   출처: https://lifesciencedb.jp/bp3d/
+   라이선스: https://creativecommons.org/licenses/by-sa/2.1/jp/
+
+   원본 형상의 삼각형 수를 줄이고, 근육에서 힘줄 구간을 잘라 따로 나누어 썼습니다.
+   이렇게 가공한 형상 파일(skel.json, m1.json ~ m4.json)도 같은 라이선스(CC BY-SA 2.1 Japan)를 따릅니다.
+   출처를 밝히고 같은 조건을 지키면 누구나 다시 쓰고 고쳐 쓸 수 있습니다.
+
+2. three.js r128 (3D를 그리는 라이브러리)
+
+   MIT License. Copyright © 2010-2021 three.js authors. https://threejs.org/
+
+3. 글꼴: Hahmlet, IBM Plex Sans KR, Newsreader
+
+   SIL Open Font License 1.1. Google Fonts에서 불러옵니다.
+
+4. 그 밖의 것
+
+   뷰어 프로그램과 근육 이름·기시·정지·작용·신경 설명, 동작 분류, 움직임 계산은 이 아틀라스를 위해 따로 쓴 것입니다.

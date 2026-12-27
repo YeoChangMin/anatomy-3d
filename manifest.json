@@ -1,0 +1,16 @@
+{
+  "name": "해부학 3D 아틀라스",
+  "short_name": "해부학 3D",
+  "description": "뼈와 근육을 한 겹씩 벗겨 보는 3D 해부학 아틀라스",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f1d1a",
+  "theme_color": "#0f1d1a",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
