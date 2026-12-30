@@ -3798,11 +3798,21 @@
       toWorld(RT, R3);
       return R3[2] - BAR.w[1];
     };
-    const held = r => { const cz = liftCom(B, lift); r[0] = gap(); r[1] = cz - zS; };
+    // 발 자리: 고관절·무릎을 접어도 발뒤꿈치 너비와 발끝 방향이 선 자세 그대로이고 발바닥이 바닥에 붙어 있게 한다
+    // (무릎 축이 조금 비스듬해서, 앞뒤로만 접으면 깊이 숙일수록 두 발 사이가 벌어진다). 방금 liftCom으로 잡은 자세에서 잰다.
+    const fh = leg.heel, ffw = leg.fwd, FF = leg.F, half0 = -fh.x, toe0 = Math.atan2(-ffw.x, ffw.z);
+    const FOOT = [[P, 'ha'], [P, 'hr'], [P, 'ai']];
+    const foot = (r, o) => {
+      r[o] = -(FF[0] * fh.x + FF[1] * fh.y + FF[2] * fh.z + FF[3]) - half0;
+      const fx = FF[0] * ffw.x + FF[1] * ffw.y + FF[2] * ffw.z, fy = FF[4] * ffw.x + FF[5] * ffw.y + FF[6] * ffw.z, fz = FF[8] * ffw.x + FF[9] * ffw.y + FF[10] * ffw.z;
+      r[o + 1] = Math.atan2(-fx, RT[9] * fy + RT[10] * fz) - toe0;
+      r[o + 2] = FF[1];
+    };
+    const held = r => { const cz = liftCom(B, lift); r[0] = gap(); r[1] = cz - zS; foot(r, 2); };
     // 선 자세(락아웃): 고관절과 무릎을 다 펴고, 바벨은 허벅지 앞에 닿아 있다. 무게중심이 발 가운데 위에 오도록 몸이 살짝 뒤로 기운다.
     hang(0);
     P.af = -2; A.sf = 6;
-    tryVars([[P, 'af'], [A, 'sf']], held);
+    tryVars([[P, 'af'], [A, 'sf']].concat(FOOT), held);
     liftCom(B, lift);
     const top = { af: P.af, y: BAR.w[0], z: BAR.w[1], ahead: ahead(), leg: keepLeg(), arm: keepArm() };
     out.info.top = { af: P.af, sf: A.sf, y: BAR.w[0], z: BAR.w[1], ahead: top.ahead };
@@ -3812,7 +3822,7 @@
       const yF = ROOT.restLow + 0.225, zB = zS + 0.015, yK = leg.knee.y + 0.02, D0 = 0.09;
       hang(1);
       Object.assign(P, { af: 7, kf: 70, hf: 125 }); A.sf = 58;
-      tryVars([[P, 'af'], [P, 'kf'], [P, 'hf'], [A, 'sf']], r => { liftCom(B, lift); r[0] = BAR.w[0] - yF; r[1] = BAR.w[1] - zB; r[2] = gap(); r[3] = ahead() - D0; });
+      tryVars([[P, 'af'], [P, 'kf'], [P, 'hf'], [A, 'sf']].concat(FOOT), r => { liftCom(B, lift); r[0] = BAR.w[0] - yF; r[1] = BAR.w[1] - zB; r[2] = gap(); r[3] = ahead() - D0; foot(r, 4); });
       const kf0 = P.kf;
       note(0);
       out.info.bot = { af: P.af, kf: P.kf, hf: P.hf, sf: A.sf, y: BAR.w[0], z: BAR.w[1], lean: BAR.lean };
@@ -3821,20 +3831,20 @@
       //  · 그 뒤: 무릎과 고관절을 같은 박자로 펴고, 바벨은 허벅지를 스치며 오른다. 발목과 어깨는 무게중심이 맞도록 푼다
       //    (무게중심은 무릎을 지날 때의 자리에서 발 가운데로 옮겨 간다).
       let up = null;
-      const low = [[P, 'hf'], [A, 'sf'], [P, 'af']];
+      const low = [[P, 'hf'], [A, 'sf'], [P, 'af']].concat(FOOT);
       for (let i = 1; i < K; i++) {
-        const u = i / K, keep = [P.hf, A.sf, P.af];
+        const u = i / K, keep = [P.hf, A.sf, P.af, P.ha, P.hr, P.ai];
         P.kf = kf0 * (1 - u);
         hang(1 - u);
         if (!up) {
-          const ok = tryVars(low, r => { liftCom(B, lift); r[0] = BAR.w[1] - zB; r[1] = gap(); r[2] = ahead() - D0; });
+          const ok = tryVars(low, r => { liftCom(B, lift); r[0] = BAR.w[1] - zB; r[1] = gap(); r[2] = ahead() - D0; foot(r, 3); });
           liftCom(B, lift);
-          if (!ok || BAR.w[0] > yK) { up = { i: i - 1, hf: keep[0], com: out.com[i - 1] }; if (!ok) out.miss--; P.hf = keep[0]; A.sf = keep[1]; P.af = keep[2]; }
+          if (!ok || BAR.w[0] > yK) { up = { i: i - 1, hf: keep[0], com: out.com[i - 1] }; if (!ok) out.miss--; P.hf = keep[0]; A.sf = keep[1]; P.af = keep[2]; P.ha = keep[3]; P.hr = keep[4]; P.ai = keep[5]; }
         }
         if (up) {
           const v = (i - up.i) / (K - up.i), zT = up.com + (zS - up.com) * smooth(0, 1, v);
           P.hf = up.hf * (1 - v);
-          tryVars([[P, 'af'], [A, 'sf']], r => { const cz = liftCom(B, lift); r[0] = gap(); r[1] = cz - zT; });
+          tryVars([[P, 'af'], [A, 'sf']].concat(FOOT), r => { const cz = liftCom(B, lift); r[0] = gap(); r[1] = cz - zT; foot(r, 2); });
         }
         note(i);
       }
@@ -3845,7 +3855,7 @@
     }
     // 힙 힌지: 고관절을 접어 가며(무릎은 처음에 살짝 풀리고 그대로 있다) 발목과 어깨를 푼다. 무게중심은 늘 발 가운데 위.
     const HMAX = 95;
-    const at = hf => { P.hf = hf; P.kf = 18 * smooth(0, 50, hf); hang(hf / HMAX); tryVars([[P, 'af'], [A, 'sf']], held); liftCom(B, lift); return BAR.w[0]; };
+    const at = hf => { P.hf = hf; P.kf = 18 * smooth(0, 50, hf); hang(hf / HMAX); tryVars([[P, 'af'], [A, 'sf']].concat(FOOT), held); liftCom(B, lift); return BAR.w[0]; };
     // 맨 아래: 바벨이 무릎 바로 아래에 올 때의 고관절 각도 (거기까지 못 가면 HMAX)
     const yLow = leg.knee.y - 0.03;
     let HF = HMAX, y0 = top.y;

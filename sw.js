@@ -7,11 +7,11 @@
  *  · 받은 내용의 지문이 다르면(서버에 새 파일이 아직 덜 퍼졌을 때) 설치를 그만둔다. 다음에 열 때 다시 시도한다. 옛 파일과 새 파일이 섞이지 않는다.
  *  · 새 묶음은 다 받은 뒤에도 바로 바꿔 끼우지 않는다: 화면의 '지금 적용'을 누르거나 앱을 완전히 닫았다 열 때 바뀐다.
  */
-const VERSION = 'ae302585c8';
+const VERSION = '179b6c6b1e';
 const FILES = {
  "LICENSE.txt": "e06295ed122f6314",
- "app.js": "1d7b421fd4e41454",
- "catalog.json": "2ad5cb531536f91b",
+ "app.js": "add281641a1dbdd6",
+ "catalog.json": "b471d410dcac8a55",
  "icon-192.png": "a26de03cf4eea85a",
  "index.html": "16edb4250a44593d",
  "m1.json": "ece125099510f5e0",
